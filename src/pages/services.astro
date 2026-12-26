@@ -1,127 +1,155 @@
 ---
+import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
-
+import { SERVICES, FAQS } from '../data/site';
+import bridal from '../assets/portfolio9.jpg';
+import party from '../assets/portfolio12.jpg';
+import custom from '../assets/portfolio1.jpg';
+const images = [
+  { img: bridal, alt: 'Bride in beaded ivory laughing beside a window', pos: '50% 30%' },
+  { img: party, alt: 'Bride in rani pink among bridesmaids in blush sarees', pos: '50% 60%' },
+  { img: custom, alt: 'Model in a champagne lehenga leaning on a mirror', pos: '50% 40%' },
+];
 ---
-
-<style type="text/tailwindcss">
-    :root {
-        --primary-color: #756657;
-    }
-    body {
-        font-family: "Manrope", sans-serif;
-    }
-    .active-nav-link {
-        color: var(--primary-color) !important;
-        font-weight: 700;
-        border-bottom: 2px solid var(--primary-color);
-        padding-bottom: 4px;
-    }
-</style>
-
-<Layout title="Services – Custom Fashion Design & Bridal Wear by Tania Madahar" description="Discover Tania Madahar's fashion services including custom party wear, exquisite bridal collections, and personalized design consultations. Book your appointment today.">
-    <section class="flex-1 px-4 sm:px-6 lg:px-8 xl:px-40 py-8 sm:py-12 lg:py-16">
-        <div class="mx-auto max-w-7xl">
-            <div class="mb-8 sm:mb-12 text-center">
-                <h1 class="text-4xl sm:text-5xl font-bold tracking-tighter text-[#161413]">Our Services</h1>
-                <p class="mx-auto mt-4 max-w-2xl text-base sm:text-lg text-[#7a736c]">
-                    Elevate your style with personalized fashion consultations. Choose the package that best suits your needs and let's create a wardrobe that reflects your unique personality.
-                </p>
-            </div>
-            <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-                <div class="flex flex-col rounded-lg border border-[#eeedec] bg-white p-6 sm:p-8 shadow-sm transition-shadow hover:shadow-lg">
-                    <div class="flex-1">
-                        <h3 class="text-lg sm:text-xl font-bold text-[#161413]">Party Wear</h3>
-                        <p class="mt-2 flex items-baseline">
-                            <span class="text-base sm:text-lg text-[#7a736c]">Trend-Forward Party Outfits</span>
-                        </p>
-                        <ul class="mt-6 space-y-4 text-sm sm:text-base text-[#7a736c]">
-                            <li class="flex items-center gap-3">
-                                <span class="material-symbols-outlined text-[var(--primary-color)]">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-check-icon lucide-circle-check"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
-                                </span>
-                                <span>Chic fusion wear for receptions & celebrations</span>
-                            </li>
-                            <li class="flex items-center gap-3">
-                                <span class="material-symbols-outlined text-[var(--primary-color)]">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-check-icon lucide-circle-check"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
-                                </span>
-                                <span>Contemporary cuts with a touch of tradition</span>
-                            </li>
-                            <li class="flex items-center gap-3">
-                                <span class="material-symbols-outlined text-[var(--primary-color)]">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-check-icon lucide-circle-check"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
-                                </span>
-                                <span>Stand out at any occasion</span>
-                            </li>
-                        </ul>
-                    </div>
-                    <a href="https://book.heygoldie.com/taniamadahar/checkout" class="inline-block" target="_blank">
-                        <button class="mt-8 w-full rounded-md bg-[var(--primary-color)] py-3 text-base font-semibold text-white transition-colors hover:bg-opacity-90">Book Now</button>
-                    </a>
-                </div>
-                <div class="relative flex flex-col rounded-lg border-2 border-[var(--primary-color)] bg-white p-6 sm:p-8 shadow-xl">
-                    <div class="flex-1">
-                        <h3 class="text-lg sm:text-xl font-bold text-[#161413]">Bridal Collections</h3>
-                        <p class="mt-2 flex items-baseline">
-                            <span class="text-base sm:text-lg text-[#7a736c]">Exquisite Bridal Ensembles</span>
-                        </p>
-                        <ul class="mt-6 space-y-4 text-sm sm:text-base text-[#7a736c]">
-                            <li class="flex items-center gap-3">
-                                <span class="material-symbols-outlined text-[var(--primary-color)]">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-check-icon lucide-circle-check"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
-                                </span>
-                                <span>Handcrafted lehengas, sarees, and gowns</span>
-                            </li>
-                            <li class="flex items-center gap-3">
-                                <span class="material-symbols-outlined text-[var(--primary-color)]">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-check-icon lucide-circle-check"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
-                                </span>
-                                <span>Luxurious fabrics & intricate embroidery</span>
-                            </li>
-                            <li class="flex items-center gap-3">
-                                <span class="material-symbols-outlined text-[var(--primary-color)]">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-check-icon lucide-circle-check"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
-                                </span>
-                                <span>Ready-to-wear statement pieces for your big day</span>
-                            </li>
-                        </ul>
-                    </div>
-                    <a href="https://book.heygoldie.com/taniamadahar/checkout" class="inline-block" target="_blank">
-                        <button class="mt-8 w-full rounded-md bg-[var(--primary-color)] py-3 text-base font-semibold text-white transition-colors hover:bg-opacity-90">Book Now</button>
-                    </a>
-                </div>
-                <div class="flex flex-col rounded-lg border border-[#eeedec] bg-white p-6 sm:p-8 shadow-sm transition-shadow hover:shadow-lg">
-                    <div class="flex-1">
-                        <h3 class="text-lg sm:text-xl font-bold text-[#161413]">Custom Creations</h3>
-                        <p class="mt-2 flex items-baseline">
-                            <span class="text-base sm:text-lg text-[#7a736c]">Your Vision, Our Craftsmanship</span>
-                        </p>
-                        <ul class="mt-6 space-y-4 text-sm sm:text-base text-[#7a736c]">
-                            <li class="flex items-center gap-3">
-                                <span class="material-symbols-outlined text-[var(--primary-color)]">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-check-icon lucide-circle-check"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
-                                </span>
-                                <span>Work 1:1 with Tania Madahar</span>
-                            </li>
-                            <li class="flex items-center gap-3">
-                                <span class="material-symbols-outlined text-[var(--primary-color)]">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-check-icon lucide-circle-check"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
-                                </span>
-                                <span>Tailored fits, colors & detailing</span>
-                            </li>
-                            <li class="flex items-center gap-3">
-                                <span class="material-symbols-outlined text-[var(--primary-color)]">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-check-icon lucide-circle-check"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
-                                </span>
-                                <span>Create a one-of-a-kind outfit that’s uniquely yours</span>
-                            </li>
-                        </ul>
-                    </div>
-                    <a href="https://book.heygoldie.com/taniamadahar/checkout" class="inline-block" target="_blank">
-                        <button class="mt-8 w-full rounded-md bg-[var(--primary-color)] py-3 text-base font-semibold text-white transition-colors hover:bg-opacity-90">Book Now</button>
-                    </a>
-                </div>
-            </div>
-        </div>
+<Layout
+  title="Services | Tania Madahar"
+  description="Bridal collections, party wear and one-to-one custom creations. How long each takes, and what to bring to your appointment."
+>
+  <div class="dyed">
+    <section class="wrap page-top">
+      <h1>Services</h1>
+      <p>Choose where to begin. Every outfit starts with a consultation, and every measurement is taken in person.</p>
     </section>
+  </div>
+
+  <div class="wrap list">
+    {SERVICES.map((s, i) => (
+      <section>
+        <Image src={images[i].img} alt={images[i].alt} widths={[600, 1000, 1400]} sizes="(min-width: 56rem) 40vw, 100vw" style={`object-position:${images[i].pos}`} />
+        <div>
+          <h2>{s.name}</h2>
+          <p class="text">{s.text}</p>
+          <ul>{s.points.map((p) => <li>{p}</li>)}</ul>
+          <p class="time"><span>Lead time</span>{s.time}</p>
+        </div>
+      </section>
+    ))}
+  </div>
+
+  <div class="faq-ground">
+    <section class="wrap faq">
+      <div>
+        <h2>Before you come in</h2>
+        <a class="btn" href="/contact">Book a consultation</a>
+      </div>
+      <div>
+        {FAQS.map((f) => (
+          <details name="faq">
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  </div>
 </Layout>
+
+<style>
+  .list {
+    padding-block: var(--gap);
+    display: grid;
+    gap: var(--gap);
+  }
+  .list section {
+    display: grid;
+    gap: 2rem;
+  }
+  .list img {
+    width: 100%;
+    aspect-ratio: 5 / 6;
+    object-fit: cover;
+  }
+  .text {
+    margin-top: 1.25rem;
+    max-width: 32rem;
+    font-size: 1.3125rem;
+    line-height: 1.5;
+  }
+  .list ul {
+    margin-top: 1.5rem;
+    color: var(--soft);
+  }
+  .list li {
+    padding-block: 0.3rem;
+  }
+  .time {
+    margin-top: 2rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
+    font: 400 1.75rem/1.2 var(--display);
+    color: var(--dye);
+  }
+  .time span {
+    display: block;
+    font: 400 1.0625rem/1.5 var(--text);
+    color: var(--soft);
+  }
+  .faq-ground {
+    background: #f1e6e7;
+  }
+  .faq {
+    display: grid;
+    gap: 2.5rem;
+    padding-block: var(--gap);
+  }
+  .faq .btn {
+    margin-top: 2rem;
+  }
+  details {
+    border-top: 1px solid var(--line);
+  }
+  details:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+  summary {
+    display: flex;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding-block: 1.15rem;
+    font: 400 1.5rem/1.25 var(--display);
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary::after {
+    content: '+';
+    font-family: var(--text);
+    color: var(--dye);
+  }
+  details[open] summary::after {
+    content: '−';
+  }
+  details p {
+    padding-bottom: 1.5rem;
+    max-width: 38rem;
+  }
+  @media (min-width: 56rem) {
+    .list section {
+      grid-template-columns: 5fr 6fr;
+      gap: clamp(3rem, 8vw, 9rem);
+      align-items: center;
+    }
+    .list section:nth-child(even) {
+      grid-template-columns: 6fr 5fr;
+    }
+    .list section:nth-child(even) img {
+      order: 2;
+    }
+    .faq {
+      grid-template-columns: 5fr 7fr;
+      gap: 5rem;
+    }
+  }
+</style>

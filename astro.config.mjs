@@ -1,12 +1,12 @@
 import { defineConfig } from 'astro/config';
-import tailwind from '@astrojs/tailwind';
 import vercel from '@astrojs/vercel';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  output: 'server', // enables SSR API routes on most adapters
+  site: 'https://taniamadahar.vercel.app',
+  output: 'static',
   adapter: vercel({
-    webAnalytics: { enabled: true }
-  }),  
-  integrations: [tailwind(), sitemap()],
+    webAnalytics: { enabled: true },
+  }),
+  integrations: [sitemap()],
 });
