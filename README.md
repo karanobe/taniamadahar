@@ -1,4 +1,4 @@
-# Tania Madahar
+# Tania Oberoi
 
 Portfolio redesign of a site for an Indian bridal and party wear studio. Built with Astro and plain CSS.
 
