@@ -1,18 +1,303 @@
 ---
+import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import Hero from '../components/Hero.astro';
-import About from '../components/About.astro';
-import Portfolio from '../components/Portfolio.astro';
-import Testimonials from '../components/Testimonials.astro';
-import Faq from '../components/Faq.astro';
-import Banner from '../components/Banner.astro';
----
+import { SERVICES, TESTIMONIALS } from '../data/site';
+import { COLORS } from '../data/colors';
+import detail from '../assets/banner.jpg';
+import rail from '../assets/hero.jpg';
+import mirror from '../assets/portfolio2.jpg';
+import finale from '../assets/portfolio8.jpg';
 
-<Layout title="Tania Madahar – Customized, Trend-Forward Indian Fashion" description="Where timeless Indian tradition meets modern California style — customized, trend-forward looks made just for you. Expert fashion design and bridal wear.">
-<Hero />
-<About />
-<Portfolio />
-<Testimonials />
-<Faq />
-<Banner />
+const find = (id: string) => COLORS.find((c) => c.id === id)!;
+const strip = [
+  ['champagne', 0],
+  ['marigold', 0],
+  ['sage', 0],
+  ['ivory', 0],
+  ['sindoor', 0],
+  ['rosewood', 0],
+  ['sage', 1],
+].map(([id, i]) => ({ id: id as string, ...find(id as string).photos[i as number] }));
+---
+<Layout>
+  <Hero />
+
+  <section class="intro">
+    <Image src={detail} alt="Close view of dusty rose mirrorwork, hands folded over the skirt" widths={[800, 1400, 2200]} sizes="(min-width: 56rem) 100vw, 170vw" />
+    <div class="intro-text">
+      <h2>Made for one person at a time</h2>
+      <p>Tania Madahar blends classic elegance with modern trends. Every piece starts with a conversation about who you are and what you want to feel like when you walk in.</p>
+      <a href="/about">Meet Tania</a>
+    </div>
+  </section>
+
+  <section class="wrap services">
+    <Image src={rail} alt="Model standing among gowns on the studio rail" widths={[700, 1100, 1600]} sizes="(min-width: 56rem) 42vw, 100vw" />
+    <div>
+      <h2>Three ways to begin</h2>
+      <ul>
+        {SERVICES.map((s) => (
+          <li>
+            <h3>{s.name}</h3>
+            <p>{s.text}</p>
+          </li>
+        ))}
+      </ul>
+      <a class="btn" href="/services">See services and timing</a>
+    </div>
+  </section>
+
+  <section class="brides">
+    <div class="wrap brides-head">
+      <h2>Our brides</h2>
+      <a href="/portfolio">See them all, by color</a>
+    </div>
+    <ul class="strip" tabindex="0" aria-label="Bride photos, scrolls sideways">
+      {strip.map((p) => (
+        <li>
+          <a href={`/portfolio#${p.id}`}>
+            <Image src={p.img} alt={p.alt} widths={[500, 800, 1100]} sizes="(min-width: 56rem) 30vw, 70vw" />
+            <span>{p.caption}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="words">
+    <Image src={mirror} alt="" widths={[600, 800]} sizes="(min-width: 56rem) 45vw, 100vw" />
+    <div class="quotes">
+      <h2 class="sr">What clients say</h2>
+      <div class="stack">
+        {TESTIMONIALS.map((t, i) => (
+          <blockquote id={`quote-${i}`} class:list={{ on: i === 0 }}><p>“{t.text}”</p></blockquote>
+        ))}
+      </div>
+      <div class="names" role="group" aria-label="Choose a client">
+        {TESTIMONIALS.map((t, i) => (
+          <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} aria-controls={`quote-${i}`}>{t.name}</button>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="finale">
+    <Image src={finale} alt="Couple sharing a first dance between sparkler fountains" widths={[900, 1600, 2400]} sizes="(min-width: 56rem) 100vw, 160vw" />
+    <div>
+      <h2>Tell us about the day</h2>
+      <a class="btn on-dye" href="/contact">Book a consultation</a>
+    </div>
+  </section>
 </Layout>
+
+<script>
+  const quotes = document.querySelectorAll('.stack blockquote');
+  const names = document.querySelectorAll('.names button');
+  names.forEach((name, i) =>
+    name.addEventListener('click', () => {
+      names.forEach((n, j) => n.setAttribute('aria-pressed', String(i === j)));
+      quotes.forEach((q, j) => q.classList.toggle('on', i === j));
+    }),
+  );
+</script>
+
+<style>
+  .intro {
+    display: grid;
+    background: #dfdad9;
+  }
+  .intro > img {
+    width: 100%;
+    height: 50svh;
+    object-fit: cover;
+    object-position: 75% 60%;
+  }
+  .intro-text {
+    padding: 3.5rem var(--gutter);
+  }
+  .intro-text p {
+    margin: 1.5rem 0;
+    max-width: 30rem;
+  }
+
+  .services {
+    display: grid;
+    gap: 3rem;
+    padding-block: var(--gap);
+  }
+  .services ul {
+    margin: 2.5rem 0;
+  }
+  .services li {
+    padding-block: 1.6rem;
+    border-top: 1px solid var(--line);
+  }
+  .services li p {
+    margin-top: 0.5rem;
+    max-width: 34rem;
+    color: var(--soft);
+  }
+
+  .brides {
+    padding-bottom: var(--gap);
+  }
+  .brides-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem 2rem;
+    margin-bottom: 2.25rem;
+  }
+  .strip {
+    display: flex;
+    gap: clamp(0.75rem, 1.4vw, 1.25rem);
+    overflow-x: auto;
+    padding: 0 var(--gutter) 1rem;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: thin;
+    scrollbar-color: var(--dye) transparent;
+  }
+  .strip li {
+    flex: none;
+    scroll-snap-align: start;
+  }
+  .strip a {
+    display: block;
+    text-decoration: none;
+  }
+  .strip img {
+    height: clamp(24rem, 68vh, 42rem);
+    width: auto;
+    max-width: none;
+  }
+  .strip span {
+    display: block;
+    margin-top: 0.7rem;
+  }
+  .strip a:hover span {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  /* #0b0306 is the black of the photograph, so its edges disappear */
+  .words {
+    background: #0b0306;
+    color: var(--pale);
+    display: grid;
+  }
+  .words > img {
+    width: 100%;
+    max-height: 80svh;
+    object-fit: cover;
+    object-position: 50% 40%;
+    mask-image: linear-gradient(#000 70%, transparent);
+  }
+  .quotes {
+    padding: 1.5rem var(--gutter) 5rem;
+    align-self: center;
+  }
+  .stack {
+    display: grid;
+  }
+  .stack blockquote {
+    grid-area: 1 / 1;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+  }
+  .stack .on {
+    visibility: visible;
+    opacity: 1;
+  }
+  .stack p {
+    font: 400 clamp(1.7rem, 3vw, 2.9rem) / 1.22 var(--display);
+  }
+  .names {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 2rem;
+    margin-top: 2.5rem;
+  }
+  .names button {
+    background: none;
+    border: 0;
+    border-bottom: 1px solid transparent;
+    padding: 0.4rem 0;
+    opacity: 0.7;
+  }
+  .names button:hover,
+  .names button[aria-pressed='true'] {
+    opacity: 1;
+    border-color: currentColor;
+  }
+
+  .finale {
+    position: relative;
+    display: grid;
+    color: var(--pale);
+  }
+  .finale > * {
+    grid-area: 1 / 1;
+  }
+  .finale img {
+    width: 100%;
+    height: min(92svh, 62rem);
+    object-fit: cover;
+    object-position: 52% 60%;
+  }
+  .finale::before {
+    content: '';
+    grid-area: 1 / 1;
+    z-index: 1;
+    background: linear-gradient(transparent 40%, #1d0a05d9);
+  }
+  .finale div {
+    z-index: 2;
+    align-self: end;
+    padding: 0 var(--gutter) clamp(2.5rem, 5vw, 4.5rem);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+
+  @media (min-width: 56rem) {
+    .intro > * {
+      grid-area: 1 / 1;
+    }
+    .intro > img {
+      height: min(100svh, 66rem);
+      object-position: 50% 60%;
+    }
+    .intro-text {
+      z-index: 1;
+      align-self: center;
+      max-width: 38vw;
+      padding-right: 0;
+    }
+    .services {
+      grid-template-columns: 5fr 6fr;
+      gap: clamp(3rem, 7vw, 8rem);
+    }
+    .services > img {
+      height: 100%;
+      object-fit: cover;
+      object-position: 58% 50%;
+    }
+    .words {
+      grid-template-columns: 44% 1fr;
+    }
+    .words > img {
+      height: 100%;
+      max-height: 58rem;
+      mask-image: linear-gradient(to right, #000 70%, transparent);
+    }
+    .quotes {
+      padding: 6rem var(--gutter) 6rem 4vw;
+    }
+  }
+</style>

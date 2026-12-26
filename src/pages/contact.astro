@@ -1,8 +1,115 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import ContactComponent from '../components/Contact.astro';
 ---
-
-<Layout title="Contact Tania Madahar – Book Your Fashion Consultation" description="Get in touch with Tania Madahar to book your personalized fashion consultation. Schedule appointments for custom designs, bridal wear, and style consultations.">
-<ContactComponent />
+<Layout
+  title="Book a consultation | Tania Madahar"
+  description="Tell us about the occasion, the date and the colors you have in mind."
+>
+  <section class="dyed">
+    <div class="wrap page-top grid">
+      <div>
+        <h1>Tell us about the day</h1>
+        <p>The occasion, the date, the colors you keep coming back to. A rough idea is plenty to start with.</p>
+      </div>
+      <form>
+        <label>Your name<input name="name" autocomplete="name" required /></label>
+        <label>Email<input name="email" type="email" autocomplete="email" required /></label>
+        <label>
+          What are you dressing for?
+          <select name="occasion">
+            <option>My wedding</option>
+            <option>A reception or party</option>
+            <option>Someone else’s wedding</option>
+            <option>Something custom</option>
+          </select>
+        </label>
+        <label>Date of the event<input name="date" type="date" /></label>
+        <label class="full">Anything else<textarea name="message" rows="3"></textarea></label>
+        <div class="full">
+          <button class="btn on-dye">Request a consultation</button>
+          <p role="status"></p>
+        </div>
+      </form>
+    </div>
+  </section>
 </Layout>
+
+<script>
+  const form = document.querySelector('form:not([method])') as HTMLFormElement;
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    form.querySelector('[role=status]')!.textContent =
+      'Thank you for looking around. This is a portfolio site, so nothing was sent.';
+  });
+</script>
+
+<style>
+  .grid {
+    display: grid;
+    gap: 3.5rem;
+  }
+  h1 {
+    font-size: clamp(3rem, 6.4vw, 6.25rem);
+  }
+  form {
+    display: grid;
+    gap: 2rem 2.5rem;
+    align-content: start;
+  }
+  label {
+    display: block;
+    font-size: 1.0625rem;
+  }
+  input,
+  select,
+  textarea {
+    display: block;
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.4rem 0;
+    border: 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--pale) 60%, transparent);
+    border-radius: 0;
+    background: transparent;
+    font-size: 1.3125rem;
+    color-scheme: dark;
+  }
+  textarea {
+    resize: vertical;
+  }
+  option {
+    background: var(--dye);
+    color: var(--pale);
+  }
+  input:focus,
+  select:focus,
+  textarea:focus {
+    outline: 0;
+    border-color: var(--pale);
+    box-shadow: 0 1px 0 var(--pale);
+  }
+  form [role='status'] {
+    margin-top: 1.25rem;
+    min-height: 1.6em;
+    font-size: 1.1875rem;
+  }
+  @media (min-width: 40rem) {
+    form {
+      grid-template-columns: 1fr 1fr;
+    }
+    .full {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (min-width: 56rem) {
+    .grid {
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(3rem, 7vw, 8rem);
+      min-height: 80svh;
+      align-items: start;
+    }
+    form {
+      padding-top: 0.75rem;
+    }
+  }
+</style>

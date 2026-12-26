@@ -1,20 +1,229 @@
 ---
-import { GENERAL } from '../pages/lib/general';
+import { Image } from 'astro:assets';
+import { HERO_LOOKS } from '../data/colors';
 ---
-
-<section class="relative">
-    <div class="absolute inset-0 bg-black/40 z-10"></div>
-    <div class="relative min-h-[600px] flex items-center justify-center bg-cover bg-center" style={"background-image: url('" + GENERAL.hero.imgUrl.src + "')"};        
-    >
-        <div class="relative z-20 text-center text-white max-w-3xl px-4">
-            <h1 class="text-5xl md:text-6xl font-extrabold leading-tight tracking-tighter mb-4">{GENERAL.hero.headline}</h1>
-            <p class="text-lg md:text-xl font-light mb-8">{GENERAL.hero.subheadline}</p>
-            <a href={GENERAL.hero.cta.url} target="_blank" class="inline-block">
-                <button
-                    class="flex mx-auto min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-md h-12 px-6 bg-primary-brown text-white text-lg font-semibold leading-normal tracking-wide hover:bg-opacity-90 transition-all">
-                    <span class="truncate">{GENERAL.hero.cta.text}</span>
-                </button>
-            </a>
-        </div>
+<section class="hero">
+  {HERO_LOOKS.map((l, i) => (
+    <div class="layer" data-look={l.id} style={`background:${l.dye}`} aria-hidden="true">
+      <Image
+        src={l.hero!.img}
+        alt=""
+        widths={[640, 960, 1300]}
+        sizes="(min-width: 56rem) 48vw, 100vw"
+        loading={i === 0 ? 'eager' : 'lazy'}
+        fetchpriority={i === 0 ? 'high' : 'low'}
+        style={`object-position:${l.hero!.position}`}
+      />
     </div>
+  ))}
+
+  <div class="copy">
+    <h1>Find your color</h1>
+    <p>Custom Indian bridal and party wear, where timeless tradition meets modern California style.</p>
+    <a class="btn on-dye" href="/contact">Book a consultation</a>
+  </div>
+
+  <div class="notes" aria-live="polite">
+    {HERO_LOOKS.map((l) => (
+      <p data-look={l.id}><strong>{l.name}</strong>{l.note}</p>
+    ))}
+  </div>
+
+  <div class="swatches" role="group" aria-label="Choose a color">
+    {HERO_LOOKS.map((l) => (
+      <button type="button" data-look={l.id} data-dye={l.dye} aria-pressed="false" aria-label={l.name}>
+        <Image src={l.swatch} alt="" width={160} height={160} loading="eager" />
+      </button>
+    ))}
+  </div>
 </section>
+
+<script>
+  const root = document.documentElement;
+  const hero = document.querySelector<HTMLElement>('.hero')!;
+  const buttons = [...hero.querySelectorAll<HTMLButtonElement>('.swatches button')];
+  const layers = [...hero.querySelectorAll<HTMLElement>('.layer')];
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  let spread: Animation | undefined;
+
+  const press = () => buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.look === root.dataset.look)));
+  press();
+
+  buttons.forEach((button) =>
+    button.addEventListener('click', async () => {
+      const { look, dye } = button.dataset as { look: string; dye: string };
+      if (look === root.dataset.look) return;
+      spread?.finish();
+
+      const next = layers.find((l) => l.dataset.look === look)!;
+      const prev = layers.find((l) => l.dataset.look === root.dataset.look)!;
+      layers.forEach((l) => l.classList.toggle('under', l === prev));
+
+      root.dataset.look = look;
+      root.style.setProperty('--dye', dye);
+      press();
+      try {
+        sessionStorage.setItem('look', look);
+      } catch {}
+
+      // The new color soaks outward from the swatch that was pressed.
+      if (!calm.matches) {
+        const box = hero.getBoundingClientRect();
+        const dot = button.getBoundingClientRect();
+        const x = dot.left + dot.width / 2 - box.left;
+        const y = dot.top + dot.height / 2 - box.top;
+        const reach = Math.hypot(Math.max(x, box.width - x), Math.max(y, box.height - y));
+        spread = next.animate(
+          { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${reach}px at ${x}px ${y}px)`] },
+          { duration: 1100, easing: 'cubic-bezier(.5,0,.15,1)' },
+        );
+        await spread.finished;
+      }
+      if (root.dataset.look === look) prev.classList.remove('under');
+    }),
+  );
+</script>
+
+<style>
+  .hero {
+    --photo: 60svh;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    color: var(--pale);
+    background: var(--dye);
+    padding: calc(var(--photo) + 3.75rem) var(--gutter) 2.5rem;
+  }
+  .layer {
+    position: absolute;
+    inset: 0;
+    z-index: -3;
+    visibility: hidden;
+  }
+  .layer.under {
+    visibility: visible;
+    z-index: -2;
+  }
+  .layer img {
+    position: absolute;
+    inset: 0 0 auto;
+    width: 100%;
+    height: var(--photo);
+    object-fit: cover;
+  }
+  /* keeps the pale logo and menu legible over the photos */
+  .layer::after {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 9rem;
+    background: linear-gradient(#1a060ccc, #1a060c00);
+  }
+  .copy p {
+    max-width: 27rem;
+    margin: 1.25rem 0 1.9rem;
+    font-size: clamp(1.1875rem, 1.5vw, 1.375rem);
+    line-height: 1.45;
+  }
+  .notes {
+    margin-top: 2.25rem;
+    font-size: 1.0625rem;
+  }
+  .notes p {
+    display: none;
+    max-width: 22rem;
+  }
+  .notes strong {
+    display: block;
+    font: 400 1.5rem/1.3 var(--display);
+  }
+  .swatches {
+    position: absolute;
+    top: calc(var(--photo) - 1.75rem);
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    gap: 0.85rem;
+  }
+  .swatches button {
+    width: 3.5rem;
+    aspect-ratio: 1;
+    padding: 0;
+    border: 2px solid var(--pale);
+    border-radius: 50%;
+    background: none;
+    overflow: hidden;
+    transition: scale 0.5s var(--ease), box-shadow 0.5s var(--ease);
+  }
+  .swatches img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .swatches button:hover {
+    scale: 1.1;
+  }
+  .swatches button[aria-pressed='true'] {
+    scale: 1.14;
+    box-shadow: 0 0 0 3px var(--dye), 0 0 0 4.5px var(--pale);
+  }
+  @media (min-width: 56rem) {
+    .hero {
+      --seam: 54%;
+      min-height: max(100svh, 40rem);
+      padding: 8rem var(--gutter) 2.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .copy {
+      margin-block: auto;
+      max-width: calc(var(--seam) - 6rem);
+    }
+    h1 {
+      font-size: clamp(4.5rem, 9.4vw, 10rem);
+      line-height: 0.88;
+    }
+    .notes {
+      margin-top: 1.5rem;
+    }
+    .layer img {
+      inset: 0 0 0 auto;
+      width: calc(100% - var(--seam));
+      height: 100%;
+    }
+    .layer::after {
+      left: var(--seam);
+    }
+    .swatches {
+      inset: 0 auto 0 var(--seam);
+      translate: -50% 0;
+      flex-direction: column;
+      justify-content: center;
+      gap: 1.1rem;
+      width: max-content;
+    }
+    .swatches button {
+      width: clamp(3.75rem, 5vw, 5rem);
+    }
+  }
+</style>
+
+<style is:inline>
+  html[data-look='rani'] .hero .layer[data-look='rani'],
+  html[data-look='marigold'] .hero .layer[data-look='marigold'],
+  html[data-look='emerald'] .hero .layer[data-look='emerald'],
+  html[data-look='sindoor'] .hero .layer[data-look='sindoor'],
+  html[data-look='rosewood'] .hero .layer[data-look='rosewood'] {
+    visibility: visible;
+    z-index: -1;
+  }
+  html[data-look='rani'] .notes [data-look='rani'],
+  html[data-look='marigold'] .notes [data-look='marigold'],
+  html[data-look='emerald'] .notes [data-look='emerald'],
+  html[data-look='sindoor'] .notes [data-look='sindoor'],
+  html[data-look='rosewood'] .notes [data-look='rosewood'] {
+    display: block !important;
+  }
+</style>
