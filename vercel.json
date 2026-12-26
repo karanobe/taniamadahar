@@ -2,9 +2,9 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [{ "type": "host", "value": "taniamadahar.vercel.app" }],
-      "destination": "https://taniaoberoi.vercel.app/:path*",
+      "destination": "https://taniaoberoi.vercel.app/$1",
       "permanent": true
     }
   ]
