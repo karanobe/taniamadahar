@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://taniamadahar.vercel.app/sitemap-index.xml
+Sitemap: https://taniaoberoi.vercel.app/sitemap-index.xml
